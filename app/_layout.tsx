@@ -1,29 +1,60 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import Index from "@/app/index";
+import { Ionicons } from '@expo/vector-icons';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { StatusBar, View } from "react-native";
+import ManageBooking from "./manage-booking";
 
-import { useColorScheme } from '@/hooks/useColorScheme';
+const Tab = createBottomTabNavigator();
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    <>
+      <StatusBar translucent backgroundColor={'transparent'} barStyle={ 'light-content' } />
+      <Tab.Navigator 
+        screenOptions={{
+            tabBarActiveTintColor: '#CF2A3A',
+            tabBarStyle: {
+                height: 60,
+            },
+        }}
+      >
+        <Tab.Screen 
+          name="index"
+          component={Index}
+          options={{
+            tabBarLabel: 'Book',
+            headerShown: false,
+            tabBarIcon: ({ focused, color }) => (
+                <View style={{ justifyContent: 'center' }}>
+                    < Ionicons
+                        name={focused ? 'ticket' : 'ticket-outline'}
+                        color={color ? '#CF2A3A' : '#696969'}
+                        size={28}
+                    />
+                </View>
+            ),
+          }}
+        />
+
+        <Tab.Screen 
+          name="manage-booking"
+          component={ManageBooking}
+          options={{
+            tabBarLabel: 'Manage Booking',
+            headerShown: false,
+            tabBarIcon: ({ focused, color }) => (
+                <View style={{ justifyContent: 'center' }}>
+                    < Ionicons
+                        name={focused ? 'bookmarks' : 'bookmarks-outline'}
+                        color={color ? '#CF2A3A' : '#696969'}
+                        size={25}
+                    />
+                </View>
+            ),
+          }}
+        />
+
+      </Tab.Navigator>
+    </>
+  )
 }
